@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YourName Free Hosting</title>
+<style>
+body {
+  background: linear-gradient(135deg, #2b1055, #7597de);
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 40px;
+}
+textarea {
+  width: 90%;
+  height: 250px;
+  border-radius: 10px;
+  border: none;
+  padding: 10px;
+}
+button {
+  padding: 10px 20px;
+  margin-top: 15px;
+  border: none;
+  background: #00c6ff;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover { background: #0072ff; }
+</style>
+</head>
+<body>
+<h1>🚀 YourName Hosting</h1>
+<p>Paste HTML below and host instantly</p>
+<textarea id="html"></textarea><br>
+<button onclick="upload()">Host Now</button>
+<div id="result"></div>
+<script>
+async function upload() {
+  const html = document.getElementById("html").value;
+  if (!html) return alert("Please paste some HTML!");
+  document.getElementById("result").innerText = "⏳ Uploading...";
+  const res = await fetch("/api/upload", { method: "POST", body: html });
+  const data = await res.json();
+  document.getElementById("result").innerHTML =
+    `✅ Hosted: <a href="${data.url}" target="_blank">${data.url}</a>`;
+}
+</script>
+</body>
+</html>
